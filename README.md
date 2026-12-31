@@ -1,6 +1,6 @@
 # MyTinySTL · 手写 STL 组件练习
 
-一个用 C++ 模板手写 STL 组件的练习仓库（约 2500 行）：从空间配置器、迭代器、算法到 `vector`、`deque`、`stack`、`multimap`，每个组件都配有一个独立的测试程序，适合用来理解 STL 的底层实现思路。
+一个用 C++ 模板手写 STL 组件的仓库（约 2500 行）：从空间配置器、迭代器、算法到 `vector`、`deque`、`stack`、`multimap`，每个组件都配有一个独立的测试程序，用来理解和练习 STL 的底层实现。
 
 ## 📦 组件一览
 
@@ -45,17 +45,3 @@ g++ -std=c++11 MyMultimap_test.cpp -o test_multimap && ./test_multimap
 ```
 
 > 部分源码文件的中文注释为 GBK 编码，如出现乱码可用 GBK/GB18030 打开；代码本身为纯 ASCII，不影响编译。
-
-## ⚠️ 已知问题
-
-1. **没有统一构建与测试入口**：缺少 `CMakeLists.txt` / `Makefile`，需要手动逐个编译测试。
-2. **风格不统一**：`alloc.h` 等基础设施在 `mystd` 命名空间内，而 `MyVector`、`Deque`、`Mystack` 等直接写在全局；注释中出现 `using namespace std`。
-3. **部分容器是教学简化版**：`MyVector` 直接用 `new[] / delete[]`，没有使用自写的配置器，且缺少标准容器的完整异常安全与迭代器接口；`MyMultimap` 实际是对标准库容器的再封装，并非自研红黑树。
-4. **缺少边界测试**：测试程序以功能演示为主，没有断言与异常用例；部分测试中访问越界索引等行为依赖容器本身的检查。
-
-## 🧭 可以继续做的
-
-- [ ] 统一命名空间与命名规范（如 `mystd::vector`）
-- [ ] 为 `MyVector` / `Deque` 接入自写的 `alloc` 配置器与迭代器
-- [ ] 实现自研的红黑树 map/multimap 替换标准库封装
-- [ ] 补充 CMake 构建与基础单元测试
